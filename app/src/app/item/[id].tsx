@@ -93,7 +93,7 @@ export default function ItemDetail() {
         {((d.lat != null && d.lng != null) || lines.length > 0) && (
           <LeafletMap
             height={260}
-            markers={[...(d.lat != null && d.lng != null ? [{ id: d.id, lat: d.lat, lng: d.lng, kind: d.kind, title: d.title }] : []), ...d.nearby.filter((n) => n.lat != null).map((n) => ({ id: n.id, lat: n.lat as number, lng: n.lng as number, kind: n.kind, title: n.title }))]}
+            markers={[...(d.lat != null && d.lng != null ? [{ id: d.id, lat: d.lat, lng: d.lng, kind: d.kind, title: d.title, current: true }] : []), ...d.nearby.filter((n) => n.lat != null).map((n) => ({ id: n.id, lat: n.lat as number, lng: n.lng as number, kind: n.kind, title: n.title }))]}
             lines={lines}
             stops={d.track?.stops}
           />
