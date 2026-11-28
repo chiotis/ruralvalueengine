@@ -54,7 +54,7 @@ export function Card({ children, style, onPress }: { children: ReactNode; style?
 type ButtonKind = "primary" | "secondary" | "danger" | "ghost";
 export function Button(props: { title: string; onPress: () => void; kind?: ButtonKind; disabled?: boolean; busy?: boolean; icon?: IconName; style?: ViewStyle }) {
   const k = props.kind ?? "primary";
-  const bg = { primary: colors.green, danger: colors.burgundy, secondary: colors.sand, ghost: "transparent" }[k];
+  const bg = { primary: colors.green, danger: colors.burgundyStrong, secondary: colors.sand, ghost: "transparent" }[k];
   const fg = k === "primary" || k === "danger" ? "#fff" : colors.greenDark;
   return (
     <Pressable

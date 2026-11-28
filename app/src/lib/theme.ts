@@ -12,8 +12,12 @@ export const colors = {
   greenSoft: "#264A33",
   /** Green text on a greenSoft tint. */
   greenOnSoft: "#9FDDAE",
-  burgundy: "#D06A52",
-  burgundySoft: "#4A2C25",
+  /** Warnings and errors as text or icons: a light coral that reads on the dark green. */
+  burgundy: "#FF9E89",
+  /** Tint behind burgundy text (warning pills, error icon circles). */
+  burgundySoft: "#5A2F28",
+  /** Filled warning backgrounds under white text (brand burgundy #7a3123, lifted a little). */
+  burgundyStrong: "#A8432F",
   /** Eyebrow labels and warm accents (brand brown #8a5a3c, lightened for the dark background). */
   brown: "#DDB48E",
   /** Secondary buttons, tracks, segment backgrounds. */
@@ -27,7 +31,7 @@ export const colors = {
   text: "#F3F1EA",
   textMuted: "#B3C1B7",
   border: "#38503F",
-  danger: "#D06A52",
+  danger: "#FF9E89",
   /** The brand's darkest green, for text on light chips (sky). */
   ink: "#1c2c23",
 } as const;

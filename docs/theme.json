@@ -10,7 +10,8 @@
     "border": "#38503F",
     "accent": "#DDB48E",
     "highlight": "#b1d1ea",
-    "danger": "#D06A52"
+    "danger": "#FF9E89",
+    "dangerFill": "#A8432F"
   },
   "font": {
     "heading": "Inter",

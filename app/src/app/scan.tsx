@@ -461,7 +461,7 @@ export default function Scan() {
         )}
         <View style={styles.topRow} pointerEvents="box-none">
           {session.visitor && locPerm !== null && (
-            <Pressable onPress={locPerm ? undefined : askLocation} style={[styles.status, !locPerm && { backgroundColor: colors.burgundy }]}>
+            <Pressable onPress={locPerm ? undefined : askLocation} style={[styles.status, !locPerm && { backgroundColor: colors.burgundyStrong }]}>
               <Ionicons name={locPerm ? "location" : "location-outline"} size={14} color="#fff" />
               <Text style={styles.statusText}>{locPerm ? (el ? "Τοποθεσία ενεργή" : "Location on") : el ? "Ενεργοποιήστε την τοποθεσία" : "Turn on location"}</Text>
             </Pressable>
@@ -585,7 +585,7 @@ const styles = StyleSheet.create({
   stampTitle: { fontFamily: serif, fontSize: 15, lineHeight: 19, fontWeight: "700", color: colors.greenDark, textAlign: "center" },
   stampDate: { fontFamily: inter, fontSize: 11, fontWeight: "800", letterSpacing: 1, color: colors.brown },
   stampSub: { fontFamily: inter, fontSize: 11, color: colors.textMuted },
-  seal: { position: "absolute", right: 6, bottom: 14, width: 38, height: 38, borderRadius: 19, backgroundColor: colors.burgundy, alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: colors.background },
+  seal: { position: "absolute", right: 6, bottom: 14, width: 38, height: 38, borderRadius: 19, backgroundColor: colors.burgundyStrong, alignItems: "center", justifyContent: "center", borderWidth: 3, borderColor: colors.background },
   placeTitle: { fontFamily: serif, fontSize: 17, lineHeight: 22, fontWeight: "700", color: colors.greenDark },
   scale: { fontFamily: inter, fontSize: 11, fontWeight: "700", color: colors.textMuted },
   trace: { fontSize: 11, lineHeight: 15, color: colors.textMuted, fontFamily: "monospace" },
