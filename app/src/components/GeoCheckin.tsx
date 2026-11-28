@@ -147,7 +147,7 @@ export function GeoCheckin({ poiId, lat, lng }: { poiId: string; lat: number; ln
           </Text>
           <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap", justifyContent: "center" }}>
             {dist != null && (
-              <Pill tone={dist <= RADIUS_M ? "green" : "burgundy"} icon="navigate-outline" label={`${Math.round(dist)} m ${el ? `(όριο ${RADIUS_M} μ.)` : `(limit ${RADIUS_M} m)`}`} />
+              <Pill tone={dist <= RADIUS_M ? "green" : "burgundy"} icon="navigate-outline" label={`${dist < 1000 ? `${Math.round(dist)} m` : `${(dist / 1000).toFixed(dist < 10000 ? 1 : 0)} km`} ${el ? `(όριο ${RADIUS_M} μ.)` : `(limit ${RADIUS_M} m)`}`} />
             )}
             {acc != null && <Pill tone={acc <= MAX_ACCURACY_M ? "sky" : "burgundy"} icon="radio-outline" label={`GPS ±${Math.round(acc)} m`} />}
           </View>
