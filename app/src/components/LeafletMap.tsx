@@ -11,6 +11,8 @@ export interface MapMarker {
   title: string;
   /** Short tag next to the pin when zoomed in, e.g. the points a visit earns ("+10"). */
   label?: string | null;
+  /** The place the screen is about: drawn as a big pin on top, with its name, and the map centres on it. */
+  current?: boolean;
 }
 
 /**
@@ -42,6 +44,11 @@ html,body,#m{height:100%;margin:0;background:${colors.sand}}
 .pin{position:relative;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);box-sizing:border-box}
 .pin b{display:none;position:absolute;left:18px;top:-4px;white-space:nowrap;font:800 11px system-ui;color:#2d9141;background:#fff;border-radius:9px;padding:2px 6px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .z .pin b{display:block}
+.cur{position:relative;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45);box-sizing:border-box}
+.cur:after{content:'';position:absolute;left:8px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff}
+.ring{position:absolute;left:-13px;top:2px;width:60px;height:60px;border-radius:50%;background:rgba(45,145,65,.25);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.2);opacity:0}}
+.leaflet-tooltip.curtip{font:800 13px system-ui;color:#1c2c23;border:0;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 .stop{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid ${colors.greenBright};box-sizing:border-box}
 .me{width:16px;height:16px;border-radius:50%;background:#2b7bd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(43,123,214,.25);box-sizing:border-box}
 </style></head>
@@ -64,7 +71,16 @@ d.stops.forEach(function(s){
     .bindTooltip(esc(s.name),{direction:'top',offset:[0,-6]}).addTo(map);
   tb.push([s.lat,s.lng]);
 });
+var cur=null;
 d.markers.forEach(function(p){
+  if(p.current){
+    cur=[p.lat,p.lng];
+    var ci=L.divIcon({className:'',iconSize:[34,34],iconAnchor:[17,40],
+      html:'<div class="ring"></div><div class="cur" style="background:#2d9141"></div>'});
+    L.marker(cur,{icon:ci,zIndexOffset:1000,interactive:false}).addTo(map)
+      .bindTooltip(esc(p.title),{permanent:true,direction:'top',offset:[0,-42],className:'curtip'});
+    return;
+  }
   var icon=L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
     html:'<div class="pin" style="background:'+d.colors[p.kind]+'">'+(p.label?'<b>'+esc(p.label)+'</b>':'')+'</div>'});
   var m=L.marker([p.lat,p.lng],{icon:icon}).addTo(map);
@@ -78,7 +94,8 @@ map.on('zoomend',zoomClass);
 map.on('click',function(){send({type:'tap'})});
 // A route's own path frames the map; nearby places can be panned to.
 if(tb.length){b=tb}
-if(d.center){map.setView(d.center,13)}else if(b.length){map.fitBounds(b,{padding:[30,30],maxZoom:14})}else{map.setView([38.3,23.5],6)}
+// A single place's screen: centre on it, with its neighbours around.
+if(cur&&!tb.length){map.setView(cur,14)}else if(d.center){map.setView(d.center,13)}else if(b.length){map.fitBounds(b,{padding:[30,30],maxZoom:14})}else{map.setView([38.3,23.5],6)}
 zoomClass();
 </script></body></html>`;
 }
