@@ -9,6 +9,7 @@ import { store } from "../lib/storage";
 import { flush } from "../lib/queue";
 import { colors, serif } from "../lib/theme";
 import { ScanButton } from "../components/ScanButton";
+import { LaunchAnimation } from "../components/LaunchAnimation";
 
 export default function RootLayout() {
   const [lang, setLangState] = useState<Lang>(deviceLang());
@@ -56,6 +57,7 @@ export default function RootLayout() {
             <Stack.Screen name="scan" options={{ title: value.t.scan }} />
           </Stack>
           <ScanButton />
+          <LaunchAnimation />
         </View>
       </SessionProvider>
     </LangContext.Provider>
