@@ -90,3 +90,21 @@ test("points labels match the engine's rules v1", async () => {
   assert.equal(VISITOR_POINTS.poiGeo, v("checkinPoiGeo"));
   assert.equal(VISITOR_POINTS.packageCompleted, v("routeCompletedVisitor"));
 });
+
+test("rich text: tags, encoded tags, entities, markdown, links and lists", async () => {
+  const { parseRich, plainText } = await import("../src/lib/html.ts");
+  assert.deepEqual(parseRich("&lt;strong&gt;Όλες τις ημέρες:&lt;/strong&gt; 09:00-21:00"), [
+    { kind: "p", runs: [{ text: "Όλες τις ημέρες:", bold: true }, { text: " 09:00-21:00" }] },
+  ]);
+  assert.deepEqual(parseRich("Δείτε _*εδώ*_ και **εκεί**"), [
+    { kind: "p", runs: [{ text: "Δείτε " }, { text: "εδώ", italic: true }, { text: " και " }, { text: "εκεί", bold: true }] },
+  ]);
+  assert.deepEqual(parseRich('<p>A <a href="https://x.gr/a_b_c">site</a></p><ul><li>one</li><li>two</li></ul>'), [
+    { kind: "p", runs: [{ text: "A " }, { text: "site", href: "https://x.gr/a_b_c" }] },
+    { kind: "li", runs: [{ text: "one" }] },
+    { kind: "li", runs: [{ text: "two" }] },
+  ]);
+  assert.deepEqual(parseRich('<a href="javascript:alert(1)">x</a><script>bad()</script>'), [{ kind: "p", runs: [{ text: "x" }] }]);
+  assert.equal(plainText("Καστέλι &#8211; Πολυρρηνία &amp; <b>Φαλάσαρνα</b>"), "Καστέλι – Πολυρρηνία & Φαλάσαρνα");
+  assert.deepEqual(parseRich("Line 1<br>Line 2"), [{ kind: "p", runs: [{ text: "Line 1" }, { text: "\n" }, { text: "Line 2" }] }]);
+});

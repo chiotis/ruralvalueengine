@@ -12,6 +12,7 @@ import { LeafletMap, PIN_COLOR, type MapMarker } from "../../components/LeafletM
 import { ItemCard, KIND_COLOR, KIND_ICON, KIND_LABEL } from "../../components/ItemCard";
 import { Button, Chip, Eyebrow, Pill, State, Thumb } from "../../components/ui";
 import { colors, radius, serif, shadow, space, inter } from "../../lib/theme";
+import { plainText } from "../../lib/html";
 
 type Mode = "map" | "list";
 
@@ -49,7 +50,7 @@ export default function MapTab() {
   }, [show, routes.data, biz.data, pois.data, me]);
 
   const markers = useMemo<MapMarker[]>(
-    () => items.map(({ item: i }) => ({ id: i.id, lat: i.lat as number, lng: i.lng as number, kind: i.kind, title: i.title, label: pointsLabel(i.kind) })),
+    () => items.map(({ item: i }) => ({ id: i.id, lat: i.lat as number, lng: i.lng as number, kind: i.kind, title: plainText(i.title), label: pointsLabel(i.kind) })),
     [items],
   );
   const picked = selected ? items.find((x) => x.item.id === selected) : undefined;
@@ -99,7 +100,7 @@ export default function MapTab() {
                 <View style={{ flex: 1, gap: 4, paddingRight: space.xl }}>
                   <Eyebrow color={KIND_COLOR[picked.item.kind]}>{KIND_LABEL[picked.item.kind][lang]}</Eyebrow>
                   <Text style={styles.title} numberOfLines={2}>
-                    {picked.item.title}
+                    {plainText(picked.item.title)}
                   </Text>
                   <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap" }}>
                     {picked.meters != null && <Pill tone="sand" icon="navigate-outline" label={distanceText(picked.meters)} />}

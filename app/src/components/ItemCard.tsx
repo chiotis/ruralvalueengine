@@ -5,6 +5,7 @@ import type { CatalogSummary } from "../lib/api";
 import { pointsLabel } from "../lib/points";
 import { colors, font, serif, space, inter } from "../lib/theme";
 import { Card, Eyebrow, Pill, Thumb, type IconName } from "./ui";
+import { plainText } from "../lib/html";
 
 export const KIND_LABEL = { business: { el: "Επιχείρηση", en: "Business" }, route: { el: "Διαδρομή", en: "Route" }, poi: { el: "Σημείο", en: "Place" } };
 export const KIND_ICON: Record<CatalogSummary["kind"], IconName> = { business: "storefront-outline", route: "trail-sign-outline", poi: "location-outline" };
@@ -20,11 +21,11 @@ export function ItemCard({ item, lang }: { item: CatalogSummary; lang: "el" | "e
       <View style={{ flex: 1, gap: 4 }}>
         <Eyebrow color={KIND_COLOR[item.kind]}>{KIND_LABEL[item.kind][lang]}</Eyebrow>
         <Text style={{ fontFamily: serif, fontSize: 16, lineHeight: 21, fontWeight: "700", color: colors.greenDark }} numberOfLines={2}>
-          {item.title}
+          {plainText(item.title)}
         </Text>
         {item.subtitle ? (
           <Text style={{ fontFamily: inter, fontSize: font.small, color: colors.textMuted }} numberOfLines={1}>
-            {item.subtitle}
+            {plainText(item.subtitle)}
           </Text>
         ) : null}
         {(pts || item.distance_km != null) && (
