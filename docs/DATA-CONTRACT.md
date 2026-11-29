@@ -35,7 +35,17 @@ There is **no relationship field** between routes and businesses or POIs. "Nearb
 
 ## 2. epaithros+
 
-The members' platform (LMS, research, small services). Used for **member login** and membership status. Not yet inspected; to read: user/member records (id, name, email, role, membership status) and the field that links a member to its ruralgreece.gr `business`. Member login options: WordPress Application Passwords or a JWT/OAuth plugin on epaithros+, with the engine exchanging the result for its own session token.
+The members' platform (LMS, research, small services). Used for **member login**.
+
+Decision (Chris, 2026-11-29): a business signs in to the member area with the **email of its epaithros+ account**, by the same 6-digit email code. The engine never sees epaithros+ passwords.
+
+How an epaithros+ email reaches the engine:
+
+- ETAM pastes the epaithros+ member list in the admin panel (Members → "Εισαγωγή μελών epaithros+"), or calls `POST /v1/admin/member-users/import` with `{ text | rows, apply }`. Columns: `email` (required), `title_el`, `title_en`, `related_user` (epaithros+ username) and `member_id`; any other column (such as a password) is ignored and never stored. The source today is the "epaithros network members" Google Sheet; a WordPress users export with `user_email`, `user_login` and `display_name` also works.
+- Each row is matched to an engine member in this order: explicit `member_id`; the same email as the ruralgreece.gr business; the business name (EL or EN), ignoring case, accents, spaces and punctuation. Rows with no match or with more than one candidate are reported and not stored. `apply: false` previews.
+- Matches go to `member_users` with `source = 'epaithros'` and the epaithros+ username. Re-importing is safe.
+
+The ruralgreece.gr business email keeps working as a login too. A later step can read the list straight from epaithros+ (a small read-only REST endpoint there, like `rve-sync`) instead of the sheet; that needs a plugin on the live site.
 
 ## 3. Event envelope
 

@@ -24,7 +24,7 @@ The deliverable is an Android and iOS app for ETAM, backed by the engine on the 
 ## 3. Users and roles
 
 - **Visitor**: anyone with the app. Can browse without an account; needs an account to check in, collect points and keep a Passport. Login is passwordless: the visitor enters an email, receives a 6-digit code, and is signed in; the session stays on the device (refresh token) so they rarely repeat it. Sign in with Apple/Google can be added later. Stored with a pseudonymous id in the engine.
-- **Member**: a business or organisation of the network. Members have an account on epaithros+ (LMS, research and small services) and are promoted on ruralgreece.gr as a `business`, shown along the routes near them. Members log in to the member area of the same app with their **existing epaithros+ credentials**.
+- **Member**: a business or organisation of the network. Members have an account on epaithros+ (LMS, research and small services) and are promoted on ruralgreece.gr as a `business`, shown along the routes near them. Members log in to the member area of the same app with the **email of their epaithros+ account** (email code; see section 10).
 - **Network admin (ETAM)**: web admin panel (part of the engine), not in the mobile app. Manages rules, QR codes, members, corrections and reports.
 
 ## 4. Events (what the engine counts)
@@ -104,12 +104,12 @@ Offline: catalogue cached for browsing; check-ins queued offline with the signed
 
 ## 10. Decisions from review (2026-11-27)
 
-1. **epaithros+** is the members' platform (LMS, research, small services). ruralgreece.gr promotes those members through routes, each route showing nearby businesses and POIs. Members log in with epaithros+ accounts; each member must be linked to its `business` on ruralgreece.gr (link field to be confirmed when we inspect epaithros+).
+1. **epaithros+** is the members' platform (LMS, research, small services). ruralgreece.gr promotes those members through routes, each route showing nearby businesses and POIs. Members log in with the email of their epaithros+ account, linked to their `business` on ruralgreece.gr by email or name (item 6).
 2. **Colours**: greens `#1c2c23`, `#376245`, `#2d9141` are the main colours; `#7a3123`, `#8a5a3c`, `#b1d1ea` are complementary/accent. Fonts still to confirm.
 3. **QR codes**: on businesses for sure, on POIs where ETAM places them. POIs without a QR use GPS check-in (`checkin.geo`).
 4. **Point values**: keep section 6 as is for now; ETAM tunes later (rules are versioned).
 5. **Visitor login**: passwordless email code.
+6. **Member login** (2026-11-29): a business signs in with the email of its epaithros+ account (email code, no epaithros+ password). ETAM imports the epaithros+ member list in the admin panel; each email is matched to its ruralgreece.gr business by email or name (see `docs/DATA-CONTRACT.md` section 2).
 
 ### Still open
 - Fonts used on ruralgreece.gr.
-- How an epaithros+ member record is linked to a ruralgreece.gr `business` (same email, or an id field).

@@ -16,6 +16,7 @@ import { registerCatalog } from "./catalog.js";
 import type { KmlFetch } from "./kml.js";
 import { WpClient } from "./wordpress/client.js";
 import { registerAdminRoutes } from "./admin.js";
+import { registerMemberImport } from "./member-import.js";
 import { RateLimiter } from "./ratelimit.js";
 import { registerAdminPanel } from "./admin-panel.js";
 
@@ -226,6 +227,7 @@ export function buildApp(db: Db, cfg: Config, mailer: Mailer, opts: { logger?: b
       await db.query("INSERT INTO member_users(email_hash, member_id) VALUES ($1, $2) ON CONFLICT DO NOTHING", [auth.memberEmailHash(b.email), b.member_id]);
       return { ok: true };
     });
+    registerMemberImport(admin, db, (e) => auth.memberEmailHash(e));
 
     admin.put<{ Params: { id: string } }>("/v1/admin/packages/:id", async (req) => {
       const id = Id.parse(req.params.id);
