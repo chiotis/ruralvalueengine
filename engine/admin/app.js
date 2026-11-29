@@ -118,6 +118,16 @@ const views = {
           <input id="mu-email" type="email" placeholder="email" size="28">
           <button id="mu-add">Προσθήκη</button>
         </div>
+      </div>
+      <div class="card no-print">
+        <h3>Εισαγωγή μελών epaithros+</h3>
+        <p class="muted">Επικολλήστε τη λίστα μελών (π.χ. όλο το φύλλο από το Google Sheet, με την πρώτη γραμμή επικεφαλίδων). Χρειάζεται στήλη <code>email</code>· βοηθούν οι <code>title_el</code>, <code>title_en</code>, <code>related_user</code> και <code>member_id</code>. Άλλες στήλες, όπως κωδικοί, αγνοούνται και δεν αποθηκεύονται. Κάθε email αντιστοιχίζεται σε επιχείρηση με το email ή το όνομά της.</p>
+        <textarea id="imp-text" rows="6" placeholder="title_el&#9;related_user&#9;email&#9;title_en"></textarea>
+        <div class="row">
+          <button id="imp-preview" class="secondary">Προεπισκόπηση</button>
+          <button id="imp-apply">Αποθήκευση αντιστοιχίσεων</button>
+        </div>
+        <div id="imp-out"></div>
       </div>`;
     const load = async () => {
       const q = $("#mq").value.trim();
@@ -151,6 +161,33 @@ const views = {
       toast(`Δημιουργήθηκαν ${r.created} κωδικοί QR`);
       load();
     };
+    const HOW = { member_id: "κωδικός μέλους", business_email: "email επιχείρησης", name: "όνομα" };
+    const IMP = { matched: "βρέθηκε", unmatched: "δεν βρέθηκε", ambiguous: "πολλές επιλογές", invalid_email: "άκυρο email" };
+    const runImport = async (apply) => {
+      const text = $("#imp-text").value;
+      if (!text.trim()) return toast("Επικολλήστε πρώτα τη λίστα");
+      const r = await api("/v1/admin/member-users/import", { method: "POST", body: { text, apply } });
+      const s = r.summary;
+      const rows = [...r.results].sort((a, b) => (a.status === "matched") - (b.status === "matched") || a.line - b.line);
+      $("#imp-out").innerHTML = `
+        <p>${apply ? `<span class="ok">Αποθηκεύτηκαν ${r.added} νέα email.</span> ` : "Προεπισκόπηση, δεν αποθηκεύτηκε τίποτα. "}
+          ${s.rows} γραμμές: ${s.matched} βρέθηκαν, ${s.unmatched} δεν βρέθηκαν, ${s.ambiguous} με πολλές επιλογές, ${s.invalid_email} με άκυρο email.
+          Όσα δεν βρέθηκαν: προσθέστε στήλη <code>member_id</code> ή χρησιμοποιήστε το «Επιπλέον email σύνδεσης».</p>
+        <div class="table-wrap"><table>
+          <tr><th>Γραμμή</th><th>Όνομα</th><th>Χρήστης</th><th>Email</th><th>Αποτέλεσμα</th><th>Μέλος</th></tr>
+          ${rows
+            .map(
+              (x) => `<tr><td>${x.line}</td><td>${esc(x.name)}</td><td>${esc(x.username)}</td><td>${esc(x.email)}</td>
+                <td class="${x.status === "matched" ? "ok" : "error"}">${esc(IMP[x.status])}${x.how ? ` <span class="muted">(${esc(HOW[x.how])})</span>` : ""}</td>
+                <td>${x.member_id ? `${esc(x.member_name)} <code>${esc(x.member_id)}</code>` : (x.candidates || []).map((c) => `<code>${esc(c.id)}</code> ${esc(c.name)}`).join("<br>")}</td></tr>`,
+            )
+            .join("")}
+        </table></div>
+        ${r.members_without_login.length ? `<p class="muted">Μέλη χωρίς κανένα email σύνδεσης (${r.members_without_login.length}): ${r.members_without_login.map((m) => esc(m.name)).join(", ")}</p>` : ""}`;
+      if (apply) load();
+    };
+    $("#imp-preview").onclick = () => runImport(false).catch((e) => toast(e.message));
+    $("#imp-apply").onclick = () => runImport(true).catch((e) => toast(e.message));
     $("#mu-add").onclick = async () => {
       await api("/v1/admin/member-users", { method: "PUT", body: { member_id: $("#mu-member").value.trim(), email: $("#mu-email").value.trim() } });
       toast("Το email προστέθηκε");

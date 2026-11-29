@@ -15,7 +15,7 @@ Node.js + TypeScript + PostgreSQL service that receives events from the app, ver
 
 - **Content sync from ruralgreece.gr:** businesses, routes, POIs, terms and media, plus a catalogue API (`/v1/catalog/{businesses,routes,pois}`, `/v1/catalog/item/:id` with nearby places and, for routes, the KML track as a simplified path with stops) and a signed webhook for the `rve-sync` plugin. Run `npm run sync -- --full` by hand, or let the server do it every 15 minutes.
 
-- **Member area:** login with the business email listed on ruralgreece.gr (or emails ETAM adds), a dashboard, the member's QR codes, referral codes, epaithros Connect partnerships (both sides confirm, +20 points each once), matchmaking suggestions with reasons, member rewards, visitor redemption with a 6-digit code confirmed by the member, and analytics including where else their visitors go.
+- **Member area:** login with the email of the business's epaithros+ account (ETAM imports the epaithros+ member list in the admin panel and the engine matches each email to its business), the business email listed on ruralgreece.gr, or emails ETAM adds by hand, a dashboard, the member's QR codes, referral codes, epaithros Connect partnerships (both sides confirm, +20 points each once), matchmaking suggestions with reasons, member rewards, visitor redemption with a 6-digit code confirmed by the member, and analytics including where else their visitors go.
 - **Packages:** themed sets of member stops with a visitor progress view; completing one pays the route bonus.
 - **Rural Impact Score** (`score-v1`, 0–100): 90 days of verified visitors, referrals, partnerships and completed routes, on a log scale, with every input shown.
 - **Network analytics** for ETAM: events by type and status, rejection reasons, top members, active visitors and points issued.
@@ -24,7 +24,7 @@ Node.js + TypeScript + PostgreSQL service that receives events from the app, ver
 - **Email:** login codes go out over SMTP (`SMTP_URL`), in Greek and English. Without it they are written to the log.
 - **Hardening:** per-IP limits on login and on wrong admin tokens, security headers, a strict CSP on the admin panel, and start-up checks that refuse short secrets.
 
-Not yet included: login with epaithros+ accounts (members currently log in by email code) and an LLM-based matchmaking layer.
+Not yet included: reading the epaithros+ member list straight from that site (today it is pasted from the sheet) and an LLM-based matchmaking layer.
 
 ## Run locally
 
