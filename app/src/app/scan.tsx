@@ -17,6 +17,7 @@ import { Button, Card, Chip, Eyebrow, Field, H2, P, Pill, Progress, type IconNam
 import { Sheet } from "../components/Sheet";
 import { Confetti } from "../components/Confetti";
 import { colors, radius, serif, space, inter } from "../lib/theme";
+import { plainText } from "../lib/html";
 
 const CONFIRM_ERRORS: Record<string, [string, string]> = {
   unknown_code: ["Ο κωδικός δεν βρέθηκε ή έχει ήδη χρησιμοποιηθεί.", "Code not found or already used."],
@@ -101,12 +102,12 @@ function SuccessBody({ r, onPassport, onClose }: { r: Result; onPassport: () => 
         <View style={styles.stampInner}>
           <Ionicons name={r.place?.kind === "business" ? "storefront" : "location"} size={26} color={colors.brown} />
           <Text style={styles.stampTitle} numberOfLines={3}>
-            {r.place?.title ?? (el ? "Επίσκεψη" : "Visit")}
+            {r.place?.title ? plainText(r.place.title) : el ? "Επίσκεψη" : "Visit"}
           </Text>
           <Text style={styles.stampDate}>{date}</Text>
           {r.place?.subtitle ? (
             <Text style={styles.stampSub} numberOfLines={1}>
-              {r.place.subtitle}
+              {plainText(r.place.subtitle)}
             </Text>
           ) : null}
         </View>
@@ -154,7 +155,7 @@ function TooFarBody({ r, onClose }: { r: Result; onClose: () => void }) {
       {p && (
         <Card>
           <Eyebrow>{el ? "Σημείο" : "Place"}</Eyebrow>
-          <Text style={styles.placeTitle}>{p.title}</Text>
+          <Text style={styles.placeTitle}>{plainText(p.title)}</Text>
           {d != null && (
             <View style={{ gap: space.sm, marginTop: space.xs }}>
               <View style={{ flexDirection: "row", justifyContent: "space-between" }}>

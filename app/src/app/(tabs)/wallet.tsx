@@ -10,6 +10,7 @@ import { colors, space, inter } from "../../lib/theme";
 import { store } from "../../lib/storage";
 import { redeemQr } from "../../lib/qr";
 import { QrImage } from "../../components/QrImage";
+import { plainText } from "../../lib/html";
 
 /** A redemption waiting for the business to confirm. Kept on the phone so leaving the Wallet doesn't lose it. */
 interface Pending {
@@ -132,7 +133,7 @@ export default function WalletTab() {
           </Card>
           {code && now < code.until && (
             <Card style={{ borderColor: colors.greenBright, borderWidth: 2, alignItems: "center" }}>
-              <P style={{ fontWeight: "700" }}>{code.title}</P>
+              <P style={{ fontWeight: "700" }}>{plainText(code.title)}</P>
               <P muted>{t.showCode}</P>
               <QrImage value={redeemQr(code.code)} size={240} />
               <P muted>{lang === "el" ? "ή πείτε τον κωδικό:" : "or read out the code:"}</P>
@@ -151,7 +152,7 @@ export default function WalletTab() {
           {rewards.data?.rewards.map((r) => (
             <Card key={r.id} style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
               <View style={{ flex: 1, gap: 2 }}>
-                <P style={{ fontWeight: "700" }}>{r.title}</P>
+                <P style={{ fontWeight: "700" }}>{plainText(r.title)}</P>
                 <P muted>{`${r.member_name ?? "Rural Greece"} · ${r.cost} ${t.points}`}</P>
               </View>
               <Button kind={balance >= r.cost ? "primary" : "secondary"} disabled={balance < r.cost} title={t.redeem} onPress={() => redeem(r)} />

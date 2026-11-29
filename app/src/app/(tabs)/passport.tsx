@@ -8,6 +8,7 @@ import { useApi } from "../../lib/useApi";
 import { Button, Card, H2, P, State, Stat } from "../../components/ui";
 import { colors, inter, radius, shadow, space } from "../../lib/theme";
 import { kindOfId } from "../../lib/points";
+import { plainText } from "../../lib/html";
 
 interface Entry {
   kind: "checkin" | "route";
@@ -100,7 +101,7 @@ export default function Passport() {
             </View>
             <View style={{ flex: 1 }}>
               <P style={{ fontWeight: "700" }} numberOfLines={2}>
-                {title.get(item.target_id) ?? item.target_id}
+                {plainText(title.get(item.target_id) ?? item.target_id)}
               </P>
               <P muted style={{ fontSize: 13 }}>
                 {fmt.format(new Date(item.occurred_at))}

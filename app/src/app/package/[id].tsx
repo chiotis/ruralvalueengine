@@ -8,6 +8,8 @@ import { useApi } from "../../lib/useApi";
 import { kindOfId, pointsLabel, VISITOR_POINTS } from "../../lib/points";
 import { Button, Card, Eyebrow, H1, H2, P, Pill, Progress, State } from "../../components/ui";
 import { colors, serif, space } from "../../lib/theme";
+import { plainText } from "../../lib/html";
+import { RichText } from "../../components/RichText";
 
 interface Pkg {
   id: string;
@@ -47,11 +49,11 @@ export default function PackageDetail() {
 
   return (
     <ScrollView contentContainerStyle={{ padding: space.lg, gap: space.lg, paddingBottom: 96 }}>
-      <Stack.Screen options={{ title: pkg.title }} />
+      <Stack.Screen options={{ title: plainText(pkg.title) }} />
       <View style={{ gap: space.xs }}>
         <Eyebrow>{el ? "Πακέτο εμπειριών" : "Experience package"}</Eyebrow>
-        <H1>{pkg.title}</H1>
-        {pkg.description ? <P>{pkg.description}</P> : null}
+        <H1>{plainText(pkg.title)}</H1>
+        <RichText html={pkg.description} />
       </View>
 
       <View style={{ flexDirection: "row", gap: space.sm, flexWrap: "wrap" }}>
@@ -97,7 +99,7 @@ export default function PackageDetail() {
                   <Eyebrow color={at ? colors.greenBright : isNext ? colors.greenOnSoft : colors.textMuted}>
                     {`${el ? "Στάση" : "Stop"} ${i + 1}${at ? ` · ${el ? "Ολοκληρώθηκε" : "Done"} ${fmt.format(new Date(at))}` : isNext ? ` · ${el ? "Επόμενη" : "Next"}` : ""}`}
                   </Eyebrow>
-                  <Text style={styles.stopTitle}>{s.name ?? s.target_id}</Text>
+                  <Text style={styles.stopTitle}>{s.name ? plainText(s.name) : s.target_id}</Text>
                   <View style={{ flexDirection: "row", alignItems: "center", gap: space.sm }}>
                     {pts ? <Pill tone={at ? "green" : "sand"} icon="leaf" label={`${pts} ${t.points}`} /> : null}
                     <View style={{ flex: 1 }} />

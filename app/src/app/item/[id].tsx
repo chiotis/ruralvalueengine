@@ -6,7 +6,8 @@ import { useSession } from "../../lib/session";
 import { useApi } from "../../lib/useApi";
 import type { CatalogItem } from "../../lib/api";
 import { kmlToLatLngs } from "../../lib/kml";
-import { htmlToParagraphs } from "../../lib/html";
+import { plainText } from "../../lib/html";
+import { RichText } from "../../components/RichText";
 import { LeafletMap } from "../../components/LeafletMap";
 import { GeoCheckin } from "../../components/GeoCheckin";
 import { ItemCard } from "../../components/ItemCard";
@@ -48,13 +49,13 @@ export default function ItemDetail() {
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: space.xxl }}>
-      <Stack.Screen options={{ title: d.title }} />
+      <Stack.Screen options={{ title: plainText(d.title) }} />
       {hero ? <Image source={{ uri: hero }} style={{ width: "100%", height: 220, backgroundColor: colors.border }} /> : null}
       <View style={{ padding: space.lg, gap: space.md }}>
         <View style={{ gap: space.xs }}>
           <Eyebrow color={KIND_COLOR[d.kind]}>{KIND_LABEL[d.kind][lang]}</Eyebrow>
-          <H1>{d.title}</H1>
-          {d.subtitle ? <P muted>{d.subtitle}</P> : null}
+          <H1>{plainText(d.title)}</H1>
+          {d.subtitle ? <P muted>{plainText(d.subtitle)}</P> : null}
         </View>
         {pointsLabel(d.kind) && (
           <Pill
@@ -76,24 +77,23 @@ export default function ItemDetail() {
         {facts.some(([, v]) => v) && (
           <Card>
             {facts.filter(([, v]) => v).map(([k, v]) => (
-              <P key={k}>
-                <P style={{ fontWeight: "700" }}>{`${k}: `}</P>
-                {v}
-              </P>
+              <View key={k} style={{ gap: 2 }}>
+                <Eyebrow>{k}</Eyebrow>
+                <RichText html={v} gap={space.xs} />
+              </View>
             ))}
           </Card>
         )}
 
         {d.kind === "poi" && d.lat != null && d.lng != null && session.visitor && <GeoCheckin poiId={d.id} lat={d.lat} lng={d.lng} />}
 
-        {[...htmlToParagraphs(d.intro), ...htmlToParagraphs(d.body)].map((p, i) => (
-          <P key={i}>{p}</P>
-        ))}
+        <RichText html={d.intro} />
+        <RichText html={d.body} />
 
         {((d.lat != null && d.lng != null) || lines.length > 0) && (
           <LeafletMap
             height={260}
-            markers={[...(d.lat != null && d.lng != null ? [{ id: d.id, lat: d.lat, lng: d.lng, kind: d.kind, title: d.title, current: true }] : []), ...d.nearby.filter((n) => n.lat != null).map((n) => ({ id: n.id, lat: n.lat as number, lng: n.lng as number, kind: n.kind, title: n.title }))]}
+            markers={[...(d.lat != null && d.lng != null ? [{ id: d.id, lat: d.lat, lng: d.lng, kind: d.kind, title: plainText(d.title), current: true }] : []), ...d.nearby.filter((n) => n.lat != null).map((n) => ({ id: n.id, lat: n.lat as number, lng: n.lng as number, kind: n.kind, title: plainText(n.title) }))]}
             lines={lines}
             stops={d.track?.stops}
           />
@@ -102,7 +102,7 @@ export default function ItemDetail() {
         {(d.contact.telephone || d.contact.website_url || d.contact.email || d.contact.address) && (
           <Card>
             <H2>{t.contact}</H2>
-            {d.contact.address ? <P muted>{d.contact.address}</P> : null}
+            {d.contact.address ? <RichText html={d.contact.address} muted gap={space.xs} /> : null}
             {d.contact.telephone ? <Button kind="secondary" title={`${t.call} ${d.contact.telephone}`} onPress={() => open(`tel:${d.contact.telephone!.replace(/\s/g, "")}`)} /> : null}
             {d.contact.website_url ? <Button kind="secondary" title={t.website} onPress={() => open(d.contact.website_url!)} /> : null}
             {d.contact.email ? <Button kind="secondary" title={d.contact.email} onPress={() => open(`mailto:${d.contact.email}`)} /> : null}

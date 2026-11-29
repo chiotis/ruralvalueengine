@@ -5,6 +5,7 @@ import { useApi } from "../lib/useApi";
 import type { CatalogSummary } from "../lib/api";
 import { Card, Field, P } from "./ui";
 import { colors, space } from "../lib/theme";
+import { plainText } from "../lib/html";
 
 /** Search the network's businesses (each business is a member) and pick one. */
 export function MemberPicker({ exclude, onPick }: { exclude?: string | null; onPick: (m: { id: string; name: string }) => void }) {
@@ -19,8 +20,8 @@ export function MemberPicker({ exclude, onPick }: { exclude?: string | null; onP
       {path &&
         items.map((i) => (
           <Card key={i.id} onPress={() => onPick({ id: i.id, name: i.title })} style={{ paddingVertical: space.sm }}>
-            <P style={{ fontWeight: "600" }}>{i.title}</P>
-            {i.subtitle ? <P muted>{i.subtitle}</P> : null}
+            <P style={{ fontWeight: "600" }}>{plainText(i.title)}</P>
+            {i.subtitle ? <P muted>{plainText(i.subtitle)}</P> : null}
           </Card>
         ))}
       {path && !res.loading && !items.length && <P style={{ color: colors.textMuted }}>{lang === "el" ? "Δεν βρέθηκε" : "Nothing found"}</P>}
