@@ -147,14 +147,19 @@ export default function Explore() {
   const routesL = useApi<{ items: CatalogSummary[] }>(all || kind === "routes" ? `/v1/catalog/routes?${query(all ? 40 : 100)}` : null);
   const bizL = useApi<{ items: CatalogSummary[] }>(all || kind === "businesses" ? `/v1/catalog/businesses?${query(all ? 40 : 100)}` : null);
   const poisL = useApi<{ items: CatalogSummary[] }>(all || kind === "pois" ? `/v1/catalog/pois?${query(all ? 40 : 100)}` : null);
-  const lists = [routesL, bizL, poisL];
+  const lists = [all || kind === "routes" ? routesL : null, all || kind === "businesses" ? bizL : null, all || kind === "pois" ? poisL : null].filter((l) => l !== null);
   const items = useMemo(() => {
-    const merged = [...(routesL.data?.items ?? []), ...(bizL.data?.items ?? []), ...(poisL.data?.items ?? [])];
+    // A list that's switched off keeps its last data, so pick by the selected chip, not by what's loaded.
+    const merged = [
+      ...(all || kind === "routes" ? (routesL.data?.items ?? []) : []),
+      ...(all || kind === "businesses" ? (bizL.data?.items ?? []) : []),
+      ...(all || kind === "pois" ? (poisL.data?.items ?? []) : []),
+    ];
     if (sortNear) merged.sort((a, b) => (a.distance_km ?? Infinity) - (b.distance_km ?? Infinity));
     // Without a position: a random order, the same for as long as the screen is open.
     else merged.sort((a, b) => shuffleKey(a.id, seed) - shuffleKey(b.id, seed));
     return all ? merged.slice(0, 60) : merged;
-  }, [routesL.data, bizL.data, poisL.data, sortNear, all, seed]);
+  }, [routesL.data, bizL.data, poisL.data, sortNear, all, kind, seed]);
   const loading = lists.some((l) => l.loading) && !items.length;
   const error = lists.find((l) => l.error)?.error ?? null;
   const reload = () => lists.forEach((l) => void l.reload());
